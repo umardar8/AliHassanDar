@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-g">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali Hassan Dar - Digital Marketer & Founder</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Custom Theme & Styles --- */
+        
+        :root {
+            --bs-dark-rgb: 18, 18, 18; /* #121212 */
+            --bs-body-bg: #121212;
+            --bs-body-color: #E0E0E0;
+            --bs-primary: #0D6EFD; /* Bootstrap Blue */
+            --bs-primary-rgb: 13, 110, 253;
+            --bs-border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            transition: background-color 0.3s ease-in-out;
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(18, 18, 18, 0.9) !important;
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+        }
+
+        .nav-link.active {
+            color: var(--bs-primary) !important;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 90vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-weight: 900;
+            font-size: 3.5rem;
+            margin-bottom: 0;
+        }
+
+        .hero h2 {
+            font-size: 1.75rem;
+            font-weight: 400;
+            color: var(--bs-primary);
+            min-height: 100px; /* Prevents layout shift */
+        }
+
+        .hero .typed-cursor {
+            font-size: 2rem;
+            color: var(--bs-primary);
+        }
+
+        /* --- Section Styling --- */
+        .section {
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+        }
+        
+        .section-title {
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Underline effect */
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background-color: var(--bs-primary);
+            margin-top: 10px;
+        }
+
+        .text-center .section-title::after {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- About Section --- */
+        .about-icon {
+            font-size: 1.5rem;
+            width: 50px;
+            height: 50px;
+            background-color: rgba(var(--bs-primary-rgb), 0.1);
+            color: var(--bs-primary);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- Experience Timeline --- */
+        .timeline {
+            position: relative;
+            padding: 0;
+            list-style: none;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+            padding-bottom: 30px;
+        }
+
+        /* The vertical line */
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 9px;
+            top: 5px;
+            width: 2px;
+            height: 100%;
+            background-color: var(--bs-border-color);
+        }
+        
+        /* The dot */
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            background-color: var(--bs-body-bg);
+            border: 4px solid var(--bs-primary);
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .timeline-item:last-child::before {
+            height: 0;
+        }
+        
+        .timeline-date {
+            color: var(--bs-primary);
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .timeline-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #fff;
+        }
+        
+        .timeline-company {
+            font-weight: 500;
+            color: #aaa;
+        }
+
+        /* --- Service Card --- */
+        .service-card {
+            background-color: #1a1a1a;
+            border: 1px solid var(--bs-border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border-color: var(--bs-primary);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--bs-primary);
+            margin-bottom: 1rem;
+        }
+
+        /* --- Contact Form --- */
+        .form-control {
+            background-color: #1a1a1a;
+            border: 1px solid var(--bs-border-color);
+        }
+
+        .form-control:focus {
+            background-color: #1a1a1a;
+            border-color: var(--bs-primary);
+            box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+            color: #fff;
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNavbar">
+
+    <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-dark fixed-top py-3">
+        <div class="container">
+            <a class="navbar-brand" href="#">ALI HASSAN DAR</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#mission">Geeky Academy</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#experience">Experience</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h1 class="display-3 text-white">Ali Hassan Dar</h1>
+                    <h2 class="text-white-50">I am a <span id="typed-element" class="fw-bold"></span></h2>
+                    <div class="mt-4">
+                        <a href="#contact" class="btn btn-primary btn-lg px-4 me-2">Get In Touch</a>
+                        <a href="#services" class="btn btn-outline-light btn-lg px-4">My Services</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <h2 class="section-title">About Me</h2>
+                    <p class="lead">
+                        I'm a results-driven Digital Marketer, Freelancer, and Educator with a passion for building brands and empowering individuals.
+                    </p>
+                    <p>
+                        With an MBA from the International Islamic University, Islamabad, I blend strategic business acumen with hands-on digital expertise. My mission extends beyond client work; I am the proud founder of Geeky Academy, an online platform dedicated to providing free, high-quality education in online earning and freelancing.
+                    </p>
+                    
+                    <div class="d-flex align-items-start mt-4">
+                        <span class="about-icon me-3 flex-shrink-0"><i class="bi bi-mortarboard-fill"></i></span>
+                        <div>
+                            <h5 class="fw-bold text-white">MBA, International Islamic University</h5>
+                            <p class="mb-0">Equipped with a strong foundation in business administration and strategic management.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start mt-3">
+                        <span class="about-icon me-3 flex-shrink-0"><i class="bi bi-briefcase-fill"></i></span>
+                        <div>
+                            <h5 class="fw-bold text-white">Ex-Instructor, Enablers Institute</h5>
+                            <p class="mb-0">Shared my expertise as a digital marketing instructor, helping students build their careers.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <img src="https://via.placeholder.com/450x450/1a1a1a/4a4a4a?text=Ali+Hassan+Dar" class="img-fluid rounded-circle" alt="Ali Hassan Dar">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="mission" class="section bg-black">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <h2 class="section-title">My Mission: Geeky Academy</h2>
+                    <p class="lead col-lg-8 mx-auto">
+                        I believe in the power of accessible education. That's why I founded Geeky Academy.
+                    </p>
+                </div>
+            </div>
+            <div class="row g-4 mt-4 align-items-center">
+                <div class="col-lg-6">
+                    <h3 class="fw-bold text-white">Online Learning, Free for All</h3>
+                    <p>Geeky Academy is an online learning platform that teaches practical, in-demand skills like digital marketing, SEO, and freelancing at absolutely no cost. My goal is to break down financial barriers and empower anyone, anywhere, to build a successful online career.</p>
+                </div>
+                <div class="col-lg-6">
+                    <h3 class="fw-bold text-white">Local Impact in Gujranwala</h3>
+                    <p>Beyond the web, I actively teach SEO and Digital Marketing at the physical **Geeky Academy Institute** in **Ahmed Nagar Chatha, Gujranwala, Punjab**, fostering a community of learners and bringing digital literacy to my local community.</p>
+                </div>
+            </div>
+             <div class="text-center mt-5">
+                 <a href="#" class="btn btn-primary btn-lg">Visit Geeky Academy <i class="bi bi-box-arrow-up-right ms-2"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <h2 class="section-title">Career & Education</h2>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-lg-8 mx-auto">
+                    <ul class="timeline">
+                        <li class="timeline-item">
+                            <div class="timeline-date">Present</div>
+                            <h4 class="timeline-title">Founder & Instructor</h4>
+                            <div class="timeline-company">Geeky Academy & Geeky Academy Institute, Gujranwala</div>
+                            <p>Leading an online platform for free freelancing education and teaching SEO & Digital Marketing at our physical institute.</p>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="timeline-date">20XX - 20XX</div>
+                            <h4 class="timeline-title">Digital Marketing Instructor</h4>
+                            <div class="timeline-company">Enablers Institute</div>
+                            <p>Taught and mentored hundreds of students in digital marketing strategies, e-commerce, and freelancing.</p>
+                        </li>
+                         <li class="timeline-item">
+                            <div class="timeline-date">20XX - 20XX</div>
+                            <h4 class="timeline-title">Master's of Business Administration (MBA)</h4>
+                            <div class="timeline-company">International Islamic University, Islamabad</div>
+                            <p>Graduated with a focus on marketing and strategic management.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section bg-black">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <h2 class="section-title">Freelance Services</h2>
+                    <p class="lead col-lg-8 mx-auto">
+                        As a freelancer, I partner with businesses to achieve their digital goals.
+                    </p>
+                </div>
+            </div>
+            <div class="row g-4 mt-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card text-center">
+                        <i class="bi bi-search service-icon"></i>
+                        <h4 class="fw-bold text-white">SEO & Content Strategy</h4>
+                        <p>Drive organic traffic and rank higher on search engines with data-driven SEO and compelling content marketing.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card text-center">
+                        <i class="bi bi-megaphone service-icon"></i>
+                        <h4 class="fw-bold text-white">Digital Marketing Strategy</h4>
+                        <p>From social media to PPC, I design comprehensive marketing funnels that convert leads into loyal customers.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card text-center">
+                        <i class="bi bi-people service-icon"></i>
+                        <h4 class="fw-bold text-white">Freelancing Consultation</h4>
+                        <p>One-on-one coaching for aspiring freelancers, helping you navigate platforms, find clients, and build a sustainable business.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <h2 class="section-title">Get In Touch</h2>
+                    <p class="lead col-lg-8 mx-auto">
+                        Have a project in mind or want to learn more about freelancing? Let's talk.
+                    </p>
+                </div>
+            </div>
+            <div class="row mt-5">
+                <div class="col-lg-8 mx-auto">
+                    <form action="..." method="POST">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="name" class="form-label">Your Name</label>
+                                <input type="text" class="form-control" id="name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">Your Email</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="subject" class="form-label">Subject</label>
+                                <input type="text" class="form-control" id="subject" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea class="form-control" id="message" rows="5" required></textarea>
+                            </div>
+                            <div class="col-12 text-center">
+                                <button type="submit" class="btn btn-primary btn-lg px-5">Send Message</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-4 bg-black">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">&copy; 2025 Ali Hassan Dar. All Rights Reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-white-50 text-decoration-none fs-4 me-3"><i class="bi bi-linkedin"></i></a>
+                    <a href="#" class="text-white-50 text-decoration-none fs-4 me-3"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="text-white-50 text-decoration-none fs-4"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    
+    <script>
+        // --- Navbar Scroll Effect ---
+        document.addEventListener("DOMContentLoaded", function () {
+            const navbar = document.getElementById('mainNavbar');
+            
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            }
+
+            window.addEventListener('scroll', function () {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+        });
+
+        // --- Typing Effect ---
+        var typed = new Typed('#typed-element', {
+            strings: [
+                'Digital Marketer', 
+                'Freelance Specialist', 
+                'Founder of Geeky Academy',
+                'SEO Expert'
+            ],
+            typeSpeed: 50,
+            backSpeed: 30,
+            loop: true,
+            backDelay: 2000,
+            cursorChar: '|',
+        });
+    </script>
+</body>
+</html>
